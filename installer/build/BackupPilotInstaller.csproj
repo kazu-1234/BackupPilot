@@ -5,7 +5,7 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
-    <AppVersion Condition="'$(AppVersion)' == ''">1.2.25</AppVersion>
+    <AppVersion Condition="'$(AppVersion)' == ''">1.2.26</AppVersion>
     <AssemblyName>BackupPilot_Setup_v$(AppVersion)</AssemblyName>
     <RootNamespace>BackupPilotInstaller</RootNamespace>
     <ApplicationIcon>..\..\BackupPilot.ico</ApplicationIcon>

@@ -38,6 +38,9 @@ dotnet publish $csproj `
     -o $stagingDir
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+# Third-party license texts: installed to <app>\licenses
+Copy-Item (Join-Path $root "licenses") $stagingDir -Recurse
+
 Compress-Archive -Path (Join-Path $stagingDir "*") -DestinationPath $payloadZip -CompressionLevel Optimal -Force
 Remove-Item $stagingDir -Recurse -Force
 
