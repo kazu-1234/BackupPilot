@@ -1,4 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <!-- 部品の版。正本は ..\WinUiAppTemplate\Shared で、scripts\sync-shared.ps1 が写す -->
+  <Import Project="Shared\WinUiVersions.props" />
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
@@ -14,9 +16,9 @@
     <EnableMsixTooling>true</EnableMsixTooling>
     <DeployOnBuild>false</DeployOnBuild>
     <ApplicationIcon>BackupPilot.ico</ApplicationIcon>
-    <Version>1.2.26</Version>
-    <AssemblyVersion>1.2.26.0</AssemblyVersion>
-    <FileVersion>1.2.26.0</FileVersion>
+    <Version>1.3.0</Version>
+    <AssemblyVersion>1.3.0.0</AssemblyVersion>
+    <FileVersion>1.3.0.0</FileVersion>
   </PropertyGroup>
   <ItemGroup>
     <Content Include="BackupPilot.ico">
@@ -29,6 +31,6 @@
     <EmbeddedResource Remove="installer\build\**" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.0.1" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="$(WinUiAppSdkVersion)" />
   </ItemGroup>
 </Project>

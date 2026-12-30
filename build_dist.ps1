@@ -6,6 +6,11 @@ $ErrorActionPreference = "Stop"
 
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $csproj = Join-Path $root "BackupPilot.csproj"
+
+# Copy the package versions and shared license texts from ..\WinUiAppTemplate\Shared (skipped if it is not there)
+& (Join-Path $root "scripts\sync-shared.ps1")
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
 $version = ([regex]::Match((Get-Content $csproj -Raw), '<Version>([^<]+)</Version>')).Groups[1].Value
 if ([string]::IsNullOrWhiteSpace($version)) {
     throw "Failed to read Version from BackupPilot.csproj."
