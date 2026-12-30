@@ -1,6 +1,6 @@
 ; BackupPilot インストーラ (Inno Setup 6)
 #define MyAppName "BackupPilot"
-#define MyAppVersion "1.3.0"
+#define MyAppVersion "1.3.1"
 #define MyAppPublisher "BackupPilot"
 #define MyAppExeName "BackupPilot.exe"
 #define PublishDir "..\dist\v{#MyAppVersion}\win-x64"

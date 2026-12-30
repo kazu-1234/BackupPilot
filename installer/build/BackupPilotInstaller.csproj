@@ -1,11 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <!-- .NET の版は本体と同じものを使う -->
+  <Import Project="..\..\Shared\WinUiVersions.props" />
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>$(WinUiTargetFramework)</TargetFramework>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
-    <AppVersion Condition="'$(AppVersion)' == ''">1.3.0</AppVersion>
+    <AppVersion Condition="'$(AppVersion)' == ''">1.3.1</AppVersion>
     <AssemblyName>BackupPilot_Setup_v$(AppVersion)</AssemblyName>
     <RootNamespace>BackupPilotInstaller</RootNamespace>
     <ApplicationIcon>..\..\BackupPilot.ico</ApplicationIcon>
