@@ -38,6 +38,9 @@ dotnet publish $csproj `
     -o $stagingDir
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+# License of BackupPilot itself: installed to <app>\LICENSE
+Copy-Item (Join-Path $root "LICENSE") $stagingDir
+
 # Third-party license texts: installed to <app>\licenses
 Copy-Item (Join-Path $root "licenses") $stagingDir -Recurse
 
